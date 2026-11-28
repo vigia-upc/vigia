@@ -6,6 +6,14 @@
   <meta name="color-scheme" content="light dark">
   <meta name="darkreader-lock">
   <title>Vigía | Reporte anónimo de extorsión</title>
+  <meta name="description" content="Vigía es una app para que comerciantes y bodegueros de Lima reporten amenazas de extorsión en menos de 30 segundos, sin dar datos personales, y vean el riesgo de su zona.">
+  <meta name="theme-color" content="#16355e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vigía | Reporte anónimo de extorsión">
+  <meta property="og:description" content="Reporta una amenaza de extorsión sin exponerte. Mapa de riesgo por zona y alertas para tu barrio.">
+  <meta property="og:url" content="https://vigia-upc.github.io/vigia/">
+  <meta property="og:image" content="https://vigia-upc.github.io/vigia/assets/images/logo-vigia.png">
+  <meta property="og:locale" content="es_PE">
   <link rel="icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,6 +34,9 @@
   <link rel="stylesheet" href="assets/styles/styles.css">
 </head>
 <body>
+
+  <!-- Accesibilidad: salto directo al contenido para quien navega con teclado -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <!-- Barra de progreso de lectura (decorativa) -->
   <div class="read-progress" aria-hidden="true"></div>
@@ -50,6 +61,7 @@
           <li><a class="navbar-link" href="#como-funciona">Cómo funciona</a></li>
           <li><a class="navbar-link" href="#caracteristicas">Características</a></li>
           <li><a class="navbar-link" href="#segmentos">Para quién es</a></li>
+          <li><a class="navbar-link" href="#ayuda">Ayuda</a></li>
         </ul>
         <button class="theme-toggle theme-toggle-mobile" type="button" aria-label="Modo oscuro" aria-pressed="false">
           <span class="theme-toggle-icon" aria-hidden="true">
@@ -89,7 +101,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="contenido" tabindex="-1">
     <!-- feature/hero: aquí va el hero -->
 
     <section class="hero" id="inicio">
@@ -130,26 +142,36 @@
           <div class="hero-buttons">
 
             <a
-                    href="#"
+                    href="#cta"
                     class="hero-btn hero-btn-primary"
                     data-reveal="hero"
                     data-store="google"
+                    aria-describedby="hero-store-note"
             >
               <i class="fa-brands fa-google-play" aria-hidden="true"></i>
               Google Play
+              <span class="hero-btn-badge">Pronto</span>
             </a>
 
             <a
-                    href="#"
+                    href="#cta"
                     class="hero-btn hero-btn-secondary"
                     data-reveal="hero"
                     data-store="apple"
+                    aria-describedby="hero-store-note"
             >
               <i class="fa-brands fa-apple" aria-hidden="true"></i>
               App Store
+              <span class="hero-btn-badge">Pronto</span>
             </a>
 
           </div>
+
+          <!-- Estado del producto: la app aún no está en las tiendas -->
+          <p class="hero-note" id="hero-store-note" data-reveal="hero">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            La app aún no está en las tiendas. Únete a la lista de espera y te avisamos cuando salga.
+          </p>
 
         </div>
 
@@ -220,6 +242,19 @@
     <section id="problema" class="problema-section">
       <div class="container">
         <h2 class="section-title" data-reveal="problema">El Problema de la Extorsión</h2>
+
+        <!-- Dato que respalda el problema, con su fuente (US45 / AT-04) -->
+        <figure class="problema-dato" data-reveal="problema">
+          <p class="problema-dato-num" aria-hidden="true"><span class="count-up" data-count="99">99</span>%</p>
+          <blockquote class="problema-dato-text">
+            <p><strong class="sr-only">99%</strong> de los bodegueros sufrió extorsiones, y algunos gastan hasta S/ 7,000 al mes en seguridad.</p>
+          </blockquote>
+          <figcaption class="problema-dato-fuente">
+            Fuente:
+            <a href="https://larepublica.pe/economia/2026/06/17/inseguridad-golpea-a-las-mypes-99-de-bodegueros-sufrio-extorsiones-y-gasta-hasta-s7000-al-mes-en-seguridad-que-advierten-los-gremios-hnews-1033226" target="_blank" rel="noopener noreferrer">La República, 17 de junio de 2026<span class="sr-only"> (se abre en una pestaña nueva)</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </figcaption>
+        </figure>
+
         <div class="cards-grid">
           <div class="card problema-card" data-reveal="problema">
             <div class="card-icon" aria-hidden="true">
@@ -453,6 +488,71 @@
     </section>
     <!-- === Fin Segmentos === -->
 
+    <!-- === Ayuda / Preguntas frecuentes === -->
+    <!-- Divisor entre secciones (decorativo) -->
+    <div class="divider" data-reveal="divider" aria-hidden="true">
+      <span class="divider-line"></span>
+      <span class="divider-pin">
+        <svg viewBox="0 0 120 150" width="14" height="18" focusable="false">
+          <path class="hp-navy" d="M60 4C31.3 4 8 27.3 8 56c0 37 52 90 52 90s52-53 52-90C112 27.3 88.7 4 60 4Z"/>
+          <circle class="hp-cream" cx="60" cy="56" r="39"/>
+          <path class="hp-navy" d="M17 56Q60 14 103 56Q60 98 17 56Z"/>
+          <path class="hp-cream" d="M29 56Q60 27 91 56Q60 85 29 56Z"/>
+          <circle class="hp-navy" cx="60" cy="56" r="18"/>
+          <circle class="hp-yellow" cx="60" cy="56" r="12"/>
+        </svg>
+      </span>
+    </div>
+    <section id="ayuda" class="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="seg-header" data-reveal="seg">
+          <p class="seg-eyebrow"><span class="live-dot" aria-hidden="true"></span>Ayuda</p>
+          <h2 id="faq-title" class="seg-title">Preguntas frecuentes</h2>
+          <p class="seg-lead">Lo que más nos preguntan antes de usar Vigía.</p>
+        </header>
+
+        <div class="faq-list">
+          <details class="faq-item" data-reveal="seg">
+            <summary class="faq-q">¿Vigía guarda mi nombre o la ubicación de mi negocio?</summary>
+            <div class="faq-a">
+              <p>No. No pedimos nombre, DNI ni teléfono, y no usamos el GPS: eliges tu distrito de una lista. Si adjuntas una foto, la app le borra los datos de ubicación en tu celular antes de enviarla.</p>
+            </div>
+          </details>
+          <details class="faq-item" data-reveal="seg">
+            <summary class="faq-q">¿Cómo sé que mi reporte se envió?</summary>
+            <div class="faq-a">
+              <p>Antes de enviar ves un resumen y puedes volver atrás o cancelar. Al enviarlo aparece una confirmación. Si no tienes señal, el reporte queda guardado y se envía solo cuando vuelve la conexión.</p>
+            </div>
+          </details>
+          <details class="faq-item" data-reveal="seg">
+            <summary class="faq-q">¿Por qué mi zona no aparece en el mapa?</summary>
+            <div class="faq-a">
+              <p>Una zona se muestra cuando junta al menos 5 reportes en los últimos 30 días. Así nadie puede saber quién reportó ni marcar una zona con reportes falsos.</p>
+            </div>
+          </details>
+          <details class="faq-item" data-reveal="seg">
+            <summary class="faq-q">¿Cuánto cuesta?</summary>
+            <div class="faq-a">
+              <p>Es gratis para comerciantes, bodegueros y vecinos. Las asociaciones y gremios suscritos entregan a sus dirigentes un código para entrar al dashboard de su zona.</p>
+            </div>
+          </details>
+          <details class="faq-item" data-reveal="seg">
+            <summary class="faq-q">¿Vigía reemplaza la denuncia a la policía?</summary>
+            <div class="faq-a">
+              <p>No. Vigía te ayuda a reportar sin exponerte y a conocer el riesgo de tu zona. Si estás en peligro, llama al <a href="tel:105">105</a>. Para denunciar una extorsión puedes usar los <a href="https://www.gob.pe/573-denunciar-llamadas-extorsionadoras" target="_blank" rel="noopener noreferrer">canales oficiales del Mininter<span class="sr-only"> (se abre en una pestaña nueva)</span></a>.</p>
+            </div>
+          </details>
+          <details class="faq-item" data-reveal="seg">
+            <summary class="faq-q">¿Cuándo podré descargar la app?</summary>
+            <div class="faq-a">
+              <p>Vigía está en desarrollo. <a href="#cta">Únete a la lista de espera</a> y te avisaremos cuando esté disponible en tu distrito.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <!-- === Fin Ayuda === -->
+
     <!-- === CTA === -->
     <!-- Divisor entre secciones (decorativo) -->
     <div class="divider" data-reveal="divider" aria-hidden="true">
@@ -512,8 +612,9 @@
           <div class="cta-field">
             <label for="cta-email" class="cta-label">Correo electrónico</label>
             <div class="cta-control">
-              <input type="email" id="cta-email" name="email" class="cta-input" autocomplete="email" required aria-describedby="cta-email-error" placeholder="tucorreo@ejemplo.com">
+              <input type="email" id="cta-email" name="email" class="cta-input" autocomplete="email" inputmode="email" required aria-describedby="cta-email-hint cta-email-error" placeholder="tucorreo@ejemplo.com">
             </div>
+            <p id="cta-email-hint" class="cta-hint">Solo lo usamos para avisarte del lanzamiento.</p>
             <p id="cta-email-error" class="cta-error" aria-live="polite"></p>
           </div>
 
@@ -534,8 +635,61 @@
           <div class="cta-field">
             <label for="cta-distrito" class="cta-label">Distrito</label>
             <div class="cta-control">
-              <input type="text" id="cta-distrito" name="distrito" class="cta-input" required aria-describedby="cta-distrito-error" maxlength="60" placeholder="Ej. San Juan de Lurigancho">
+              <input type="text" id="cta-distrito" name="distrito" class="cta-input" list="cta-distritos" autocomplete="off" required aria-describedby="cta-distrito-hint cta-distrito-error" maxlength="60" placeholder="Ej. San Juan de Lurigancho">
+              <datalist id="cta-distritos">
+              <option value="Ancón"></option>
+              <option value="Ate"></option>
+              <option value="Barranco"></option>
+              <option value="Breña"></option>
+              <option value="Carabayllo"></option>
+              <option value="Cercado de Lima"></option>
+              <option value="Chaclacayo"></option>
+              <option value="Chorrillos"></option>
+              <option value="Cieneguilla"></option>
+              <option value="Comas"></option>
+              <option value="El Agustino"></option>
+              <option value="Independencia"></option>
+              <option value="Jesús María"></option>
+              <option value="La Molina"></option>
+              <option value="La Victoria"></option>
+              <option value="Lince"></option>
+              <option value="Los Olivos"></option>
+              <option value="Lurigancho-Chosica"></option>
+              <option value="Lurín"></option>
+              <option value="Magdalena del Mar"></option>
+              <option value="Miraflores"></option>
+              <option value="Pachacámac"></option>
+              <option value="Pucusana"></option>
+              <option value="Pueblo Libre"></option>
+              <option value="Puente Piedra"></option>
+              <option value="Punta Hermosa"></option>
+              <option value="Punta Negra"></option>
+              <option value="Rímac"></option>
+              <option value="San Bartolo"></option>
+              <option value="San Borja"></option>
+              <option value="San Isidro"></option>
+              <option value="San Juan de Lurigancho"></option>
+              <option value="San Juan de Miraflores"></option>
+              <option value="San Luis"></option>
+              <option value="San Martín de Porres"></option>
+              <option value="San Miguel"></option>
+              <option value="Santa Anita"></option>
+              <option value="Santa María del Mar"></option>
+              <option value="Santa Rosa"></option>
+              <option value="Santiago de Surco"></option>
+              <option value="Surquillo"></option>
+              <option value="Villa El Salvador"></option>
+              <option value="Villa María del Triunfo"></option>
+              <option value="Callao"></option>
+              <option value="Bellavista"></option>
+              <option value="Carmen de la Legua-Reynoso"></option>
+              <option value="La Perla"></option>
+              <option value="La Punta"></option>
+              <option value="Mi Perú"></option>
+              <option value="Ventanilla"></option>
+              </datalist>
             </div>
+            <p id="cta-distrito-hint" class="cta-hint">Escribe y elige tu distrito de la lista (Lima y Callao).</p>
             <p id="cta-distrito-error" class="cta-error" aria-live="polite"></p>
           </div>
 
@@ -571,7 +725,7 @@
         <div class="footer-brand" data-reveal="footer">
           <a href="#inicio" class="footer-logo-link" aria-label="Vigía, volver al inicio">
             <span class="footer-logo-halo" aria-hidden="true"></span>
-            <img src="assets/images/logo-vigia.png" alt="Logo de Vigía" class="footer-logo" width="1607" height="596">
+            <img src="assets/images/logo-vigia.png" alt="Logo de Vigía" class="footer-logo" width="1607" height="596" loading="lazy" decoding="async">
           </a>
           <p class="footer-tagline">Reporte anónimo de extorsión para comerciantes de Lima.</p>
           <p class="footer-credits"><span class="footer-credits-label">Hecho por:</span> Diego Avalos, Jose Chavez, Aaron Flores, Marlon Flores, André Herbay, Miguel Jara</p>
@@ -584,7 +738,8 @@
             <li><a href="#problema" class="footer-link">Problema</a></li>
             <li><a href="#como-funciona" class="footer-link">Cómo funciona</a></li>
             <li><a href="#caracteristicas" class="footer-link">Características</a></li>
-            <li><a href="#segmentos" class="footer-link">Segmentos</a></li>
+            <li><a href="#segmentos" class="footer-link">Para quién es</a></li>
+            <li><a href="#ayuda" class="footer-link">Preguntas frecuentes</a></li>
             <li><a href="#cta" class="footer-link">Lista de espera</a></li>
           </ul>
         </nav>
@@ -602,7 +757,7 @@
     <!-- === Fin Footer === -->
   </main>
 
-  <script src="assets/scripts/main.js"></script>
+  <script src="assets/scripts/main.js" defer></script>
   <script src="assets/scripts/animations.js" defer></script>
 </body>
 </html>

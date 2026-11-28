@@ -121,6 +121,22 @@
     var ctaBusy = false;
     var ctaEmailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+    // Distritos de la lista (datalist): se comparan sin tildes ni mayúsculas
+    var ctaNormalize = function (text) {
+      return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+    };
+    var ctaDistritos = Array.prototype.map.call(
+      document.querySelectorAll('#cta-distritos option'),
+      function (option) { return option.value; }
+    );
+    var ctaFindDistrito = function (value) {
+      var wanted = ctaNormalize(value);
+      for (var i = 0; i < ctaDistritos.length; i++) {
+        if (ctaNormalize(ctaDistritos[i]) === wanted) return ctaDistritos[i];
+      }
+      return ctaDistritos.length ? null : value;
+    };
+
     var ctaValidators = {
       email: function (value) {
         if (!value) return 'Ingresa tu correo para avisarte del lanzamiento.';
@@ -131,7 +147,12 @@
         return value ? '' : 'Selecciona qué tipo de usuario eres.';
       },
       distrito: function (value) {
-        return value ? '' : 'Indica tu distrito.';
+        if (!value) return 'Indica tu distrito.';
+        var match = ctaFindDistrito(value);
+        if (!match) return 'No encontramos "' + value + '". Escribe las primeras letras y elige tu distrito de la lista.';
+        // Corrige mayúsculas y tildes para que quede igual que en la lista
+        if (match !== value) ctaFields.distrito.value = match;
+        return '';
       }
     };
 
@@ -152,8 +173,11 @@
       return !message;
     };
 
-    // Limpia el error del campo en cuanto el usuario lo corrige
+    // Valida al salir de un campo ya escrito, y limpia el error en cuanto se corrige
     Object.keys(ctaFields).forEach(function (name) {
+      ctaFields[name].addEventListener('blur', function () {
+        if (ctaFields[name].value.trim()) ctaValidateField(name);
+      });
       var eventName = ctaFields[name].tagName === 'SELECT' ? 'change' : 'input';
       ctaFields[name].addEventListener(eventName, function () {
         if (ctaFields[name].getAttribute('aria-invalid') === 'true') {
@@ -229,31 +253,19 @@
 
 // La aparición de las tarjetas de Problema (data-reveal="problema") está en animations.js
 
-document.addEventListener("DOMContentLoaded", () => {
+/* === Botones de tienda y "Descargar app": la app aún no está publicada ===
+   Llevan a la lista de espera y dejan el cursor en el correo (menos pasos). */
+(() => {
+  const email = document.getElementById('cta-email');
+  if (!email) return;
 
-    const buttons = document.querySelectorAll(".hero-btn");
-
-    buttons.forEach((button) => {
-
-        button.addEventListener("click", (event) => {
-
-            event.preventDefault();
-
-            const store = button.dataset.store;
-
-            if (store === "google") {
-                alert("Google Play estará disponible próximamente.");
-            }
-
-            if (store === "apple") {
-                alert("App Store estará disponible próximamente.");
-            }
-
-        });
-
+  document.querySelectorAll('a[href="#cta"].hero-btn, a[href="#cta"].navbar-cta').forEach((link) => {
+    link.addEventListener('click', () => {
+      window.setTimeout(() => email.focus({ preventScroll: true }), 600);
     });
+  });
+})();
 
-});
 /* === Tema claro / oscuro === */
 (() => {
   const root = document.documentElement;
