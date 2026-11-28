@@ -8,13 +8,17 @@
   <title>Vigía | Reporte anónimo de extorsión</title>
   <meta name="description" content="Vigía es una app para que comerciantes y bodegueros de Lima reporten amenazas de extorsión en menos de 30 segundos, sin dar datos personales, y vean el riesgo de su zona.">
   <meta name="theme-color" content="#16355e">
+  <link rel="canonical" href="https://vigia-upc.github.io/vigia/">
+  <meta name="twitter:card" content="summary">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Vigía | Reporte anónimo de extorsión">
   <meta property="og:description" content="Reporta una amenaza de extorsión sin exponerte. Mapa de riesgo por zona y alertas para tu barrio.">
   <meta property="og:url" content="https://vigia-upc.github.io/vigia/">
   <meta property="og:image" content="https://vigia-upc.github.io/vigia/assets/images/logo-vigia.png">
   <meta property="og:locale" content="es_PE">
+  <meta property="og:image:alt" content="Logo de Vigía">
   <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -47,6 +51,8 @@
       <a class="navbar-brand" href="#inicio" aria-label="Vigía - Ir al inicio">
         <img
           class="navbar-logo"
+          fetchpriority="high"
+          decoding="async"
           src="assets/images/logo-vigia.png"
           alt="Vigía"
           width="108"
@@ -70,8 +76,8 @@
           </span>
         </button>
         <a class="navbar-cta navbar-cta-mobile" href="#cta">
-          <i class="fa-solid fa-download" aria-hidden="true"></i>
-          <span>Descargar app</span>
+          <i class="fa-solid fa-bell" aria-hidden="true"></i>
+          <span>Lista de espera</span>
         </a>
       </nav>
 
@@ -84,8 +90,8 @@
         </button>
 
         <a class="navbar-cta navbar-cta-desktop" href="#cta">
-          <i class="fa-solid fa-download" aria-hidden="true"></i>
-          <span>Descargar app</span>
+          <i class="fa-solid fa-bell" aria-hidden="true"></i>
+          <span>Lista de espera</span>
         </a>
 
         <button
@@ -605,14 +611,14 @@
           <div class="cta-field">
             <label for="cta-alias" class="cta-label">Nombre o alias <span class="cta-optional">(opcional)</span></label>
             <div class="cta-control">
-              <input type="text" id="cta-alias" name="alias" class="cta-input" autocomplete="nickname" maxlength="40" placeholder="Ej. Bodega Doña Rosa">
+              <input type="text" id="cta-alias" name="alias" class="cta-input" autocomplete="nickname" enterkeyhint="next" maxlength="40" placeholder="Ej. Bodega Doña Rosa">
             </div>
           </div>
 
           <div class="cta-field">
             <label for="cta-email" class="cta-label">Correo electrónico</label>
             <div class="cta-control">
-              <input type="email" id="cta-email" name="email" class="cta-input" autocomplete="email" inputmode="email" required aria-describedby="cta-email-hint cta-email-error" placeholder="tucorreo@ejemplo.com">
+              <input type="email" id="cta-email" name="email" class="cta-input" autocomplete="email" inputmode="email" enterkeyhint="next" autocapitalize="none" spellcheck="false" required aria-describedby="cta-email-hint cta-email-error" placeholder="tucorreo@ejemplo.com">
             </div>
             <p id="cta-email-hint" class="cta-hint">Solo lo usamos para avisarte del lanzamiento.</p>
             <p id="cta-email-error" class="cta-error" aria-live="polite"></p>
@@ -635,7 +641,7 @@
           <div class="cta-field">
             <label for="cta-distrito" class="cta-label">Distrito</label>
             <div class="cta-control">
-              <input type="text" id="cta-distrito" name="distrito" class="cta-input" list="cta-distritos" autocomplete="off" required aria-describedby="cta-distrito-hint cta-distrito-error" maxlength="60" placeholder="Ej. San Juan de Lurigancho">
+              <input type="text" id="cta-distrito" name="distrito" class="cta-input" list="cta-distritos" autocomplete="off" enterkeyhint="send" required aria-describedby="cta-distrito-hint cta-distrito-error" maxlength="60" placeholder="Ej. San Juan de Lurigancho">
               <datalist id="cta-distritos">
               <option value="Ancón"></option>
               <option value="Ate"></option>

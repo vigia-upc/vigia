@@ -118,6 +118,7 @@
     var ctaStatus = document.getElementById('cta-status');
     var ctaStatusBox = ctaStatus.parentNode;
     var ctaBtn = ctaForm.querySelector('.cta-btn');
+    var ctaBtnLabel = ctaBtn.querySelector('.cta-btn-label');
     var ctaBusy = false;
     var ctaEmailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -228,6 +229,7 @@
       ctaBtn.classList.add('cta-loading');
       ctaBtn.setAttribute('aria-busy', 'true');
       ctaBtn.setAttribute('aria-disabled', 'true');
+      ctaBtnLabel.textContent = 'Enviando…';
 
       window.setTimeout(function () {
         ctaBusy = false;
@@ -235,6 +237,7 @@
         ctaBtn.removeAttribute('aria-busy');
         ctaBtn.removeAttribute('aria-disabled');
         ctaForm.reset();
+        ctaBtnLabel.textContent = 'Quiero unirme';
 
         ctaReplayClass(ctaStatusBox, 'cta-status-show');
         ctaStatus.textContent = '¡Listo' + (alias ? ', ' + alias : '') +
