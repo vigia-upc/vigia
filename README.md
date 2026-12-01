@@ -45,7 +45,7 @@ Los canales formales exigen identificarse y no dan seguimiento visible, lo que g
 
 ## Demo interactiva (sección "Pruébalo aquí")
 
-La landing incluye un teléfono simulado que reproduce las pantallas 01 a 30 del prototipo en Figma (app para comerciantes y panel para dirigentes), hecho con HTML, CSS y JavaScript puro. Al lado tiene controles para saltar a cada sección y simular situaciones (sin conexión, reporte de un vecino). Todo ocurre en el navegador: no se envía ni se guarda nada, y al recargar la página la demo empieza de cero. Implementa 50 historias de usuario core:
+La landing incluye un teléfono simulado que reproduce las pantallas 01 a 30 del prototipo en Figma (app para comerciantes y panel para dirigentes), hecho con HTML, CSS y JavaScript puro. Al lado tiene controles para saltar a cada sección y simular situaciones (sin conexión, reporte de un vecino). Todo ocurre en el navegador: no se envía ni se guarda nada, y al recargar la página la demo empieza de cero. Implementa 52 historias de usuario core:
 
 - Reporte anónimo (E01): US01 a US10, US54 y US56
 - Mapa de calor (E02): US11 a US18 y US55
@@ -53,7 +53,7 @@ La landing incluye un teléfono simulado que reproduce las pantallas 01 a 30 del
 - Comunidad (E04): US25 a US28
 - Panel para asociaciones (E05): US29 a US36 y US53 (código de prueba: `SJL-4K7P`)
 - Onboarding (E06): US37 a US41
-- Configuración (E08): US48 a US52
+- Configuración y accesibilidad (E08): US48 a US52, US57 (modo oscuro) y US58 (modo para daltonismo: protanopía, deuteranopía y tritanopía)
 
 Las pruebas de aceptación de cada épica están en `tests/*.feature` (Gherkin en español).
 

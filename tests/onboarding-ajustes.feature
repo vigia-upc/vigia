@@ -62,3 +62,35 @@ Característica: Onboarding, primer uso y preferencias (Epics E06 y E08)
     Cuando reviso la tarjeta "Guardado solo en tu dispositivo" en Ajustes
     Entonces confirmo que nada se envía a un servidor
     Y al recargar la página la demo empieza de cero, sin guardar ningún dato
+
+  # US57
+  Escenario: Activar el modo oscuro
+    Dado que estoy en Ajustes, en la sección "Accesibilidad"
+    Cuando activo "Modo oscuro"
+    Entonces todas las pantallas de la app usan fondo azul noche y texto claro
+    Y al desactivarlo vuelven los colores claros
+
+  # US58
+  Esquema del escenario: Elegir un modo para daltonismo
+    Dado que estoy en Ajustes, en la sección "Accesibilidad"
+    Cuando elijo "<modo>" en "Modo para daltonismo"
+    Entonces la app cambia su paleta a una que distingue quien tiene <tipo>
+    Y el modo elegido queda marcado
+
+    Ejemplos:
+      | modo         | tipo                                   |
+      | Protanopía   | dificultad con el rojo                 |
+      | Deuteranopía | dificultad con el verde                |
+      | Tritanopía   | dificultad con el azul y el amarillo   |
+
+  # US58
+  Escenario: Los niveles del mapa no dependen solo del color
+    Dado que activé un modo para daltonismo
+    Cuando abro el mapa de calor
+    Entonces cada punto y la leyenda muestran su letra: A (alto), M (medio) y B (bajo)
+
+  # US58
+  Escenario: Volver a los colores normales
+    Dado que tengo activo un modo para daltonismo
+    Cuando elijo "Ninguno"
+    Entonces la app vuelve a su paleta azul marino y amarillo y los puntos del mapa ya no muestran letras

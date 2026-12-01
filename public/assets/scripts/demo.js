@@ -159,6 +159,8 @@
       onbPick: zone,
       search: '',
       push: saved.push !== false,
+      dark: false,
+      cvd: 'none',
       scope: saved.scope || 'mine',
       alertOn: alertOn,
       silence: saved.silence || { on: false, hours: 8, until: 0 },
@@ -191,6 +193,7 @@
     };
   }
   state = freshState();
+  applyA11y();
 
   function persist() {
     saved.zone = state.zone; saved.push = state.push; saved.scope = state.scope;
@@ -655,6 +658,14 @@
       }).join('') };
   };
 
+  var CVD = [['none', 'Ninguno'], ['protan', 'Protanopía'], ['deutan', 'Deuteranopía'], ['tritan', 'Tritanopía']];
+  function applyA11y() {
+    var ph = document.getElementById('vg-phone');
+    if (!ph) { return; }
+    ph.setAttribute('data-vg-theme', state.dark ? 'dark' : 'light');
+    ph.setAttribute('data-cvd', state.cvd);
+  }
+
   S.settings = function () {
     var n = Object.keys(state.alertOn).filter(function (d) { return state.alertOn[d]; }).length;
     var scope = { mine: 'Mi distrito', near: 'Vecinos', all: 'Toda Lima' }[state.scope];
@@ -664,6 +675,13 @@
       '<div class="vg-set-row"><span><small>Zona de interés</small><strong>' + esc(state.zone) + '</strong></span><button type="button" class="vg-pill-btn is-outline" data-act="changeZone">Cambiar</button></div>' +
       '<div class="vg-set-row"><span><strong>Notificaciones push</strong><small>Alertas de nuevos reportes en tu zona</small></span>' + toggle(state.push, 'push', undefined, 'Notificaciones push') + '</div>' +
       '<button type="button" class="vg-set-row" data-act="go" data-arg="alertcfg"><span><strong>Alcance y silencio de alertas</strong><small>' + scope + ' · ' + plural(n, 'distrito activo', 'distritos activos') + '</small></span>' + ic('chevR', 18) + '</button>' +
+      '<h4 class="vg-h4">Accesibilidad</h4>' +
+      '<div class="vg-set-row"><span><strong>Modo oscuro</strong><small>Fondo azul noche para usar la app de noche</small></span>' + toggle(state.dark, 'dark', undefined, 'Modo oscuro') + '</div>' +
+      '<div class="vg-set-row is-col"><span><strong>Modo para daltonismo</strong><small>Ajusta los colores y marca los niveles del mapa con letras</small></span>' +
+      '<div class="vg-seg is-4" role="group" aria-label="Modo para daltonismo">' + CVD.map(function (o) {
+        return '<button type="button" class="' + (state.cvd === o[0] ? 'is-on' : '') + '" aria-pressed="' + (state.cvd === o[0]) + '" data-act="cvd" data-arg="' + o[0] + '">' + o[1] + '</button>';
+      }).join('') + '</div>' +
+      '<p class="vg-a11y-note">Protanopía: no distingue el rojo · Deuteranopía: el verde · Tritanopía: el azul y el amarillo</p></div>' +
       '<h4 class="vg-h4">Asociación</h4>' +
       '<button type="button" class="vg-set-row" data-act="panel">' + ic('building', 18, 'vg-row-ic') + '<span><strong>Soy dirigente de una asociación</strong><small>Entra al panel con el código de tu asociación</small></span>' + ic('chevR', 18) + '</button>' +
       '<h4 class="vg-h4">Datos locales</h4>' +
@@ -1182,12 +1200,20 @@
       log('Zona de interés cambiada a ' + state.zone + '; el inicio, el mapa y las alertas la usan (US49).');
       back();
     },
+    dark: function () { state.dark = !state.dark; applyA11y(); log('Modo oscuro ' + (state.dark ? 'activado' : 'desactivado') + ' (US57).'); render(false); },
+    cvd: function (v) {
+      state.cvd = v; applyA11y();
+      var name = CVD.filter(function (o) { return o[0] === v; })[0][1];
+      log(v === 'none' ? 'Modo para daltonismo desactivado (US58).' : 'Modo para daltonismo: ' + name.toLowerCase() + ' (US58).');
+      render(false);
+    },
     push: function () { state.push = !state.push; persist(); log('Notificaciones push ' + (state.push ? 'activadas' : 'desactivadas') + ' (US50).'); render(false); },
     askDelete: function () { state.sheet = true; render(true); },
     closeSheet: function () { state.sheet = false; render(true); },
     doDelete: function () {
       saved = {};
       state = freshState();
+      applyA11y();
       log('Se borraron la zona, las preferencias y el historial de este celular (US51).');
       render(true);
     },
@@ -1299,6 +1325,7 @@
       saved = {};
       buildData();
       state = freshState();
+      applyA11y();
       if (offline) { offline.checked = false; }
       LOG = [];
       log('Demo reiniciada desde cero.');
