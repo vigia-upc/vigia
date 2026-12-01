@@ -45,13 +45,13 @@ Los canales formales exigen identificarse y no dan seguimiento visible, lo que g
 
 ## Demo interactiva (sección "Pruébalo aquí")
 
-La landing incluye una simulación de la app y del panel para dirigentes, hecha con HTML, CSS y JavaScript puro. Todo ocurre en el navegador: no se envía nada a un servidor. Implementa 50 historias de usuario core:
+La landing incluye un teléfono simulado que reproduce las pantallas 01 a 30 del prototipo en Figma (app para comerciantes y panel para dirigentes), hecho con HTML, CSS y JavaScript puro. Al lado tiene controles para saltar a cada sección y simular situaciones (sin conexión, reporte de un vecino). Todo ocurre en el navegador: no se envía nada a un servidor. Implementa 50 historias de usuario core:
 
 - Reporte anónimo (E01): US01 a US10, US54 y US56
 - Mapa de calor (E02): US11 a US18 y US55
 - Alertas (E03): US19 a US24
 - Comunidad (E04): US25 a US28
-- Panel para asociaciones (E05): US29 a US36 y US53 (código de prueba: `ASOC-OLIVOS-2026`)
+- Panel para asociaciones (E05): US29 a US36 y US53 (código de prueba: `SJL-4K7P`)
 - Onboarding (E06): US37 a US41
 - Configuración (E08): US48 a US52
 

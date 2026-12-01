@@ -7,55 +7,54 @@ Característica: Onboarding, primer uso y preferencias (Epics E06 y E08)
   # US37
   Escenario: Introducción la primera vez
     Dado que abro la demo por primera vez
-    Cuando carga la app simulada
-    Entonces veo una introducción de 3 pantallas
+    Cuando pasa la pantalla de inicio de Vigía
+    Entonces veo una introducción de 3 pasos
 
   # US38
   Escenario: El onboarding explica que no se piden datos personales
-    Dado que estoy en el onboarding
-    Cuando avanzo a la segunda pantalla
-    Entonces leo que no se piden nombre, DNI, teléfono ni correo
+    Dado que estoy en el paso 1 de 3 del onboarding
+    Entonces leo que puedo reportar sin compartir mi nombre ni mis datos personales
 
   # US39
   Escenario: Saltar el onboarding
     Dado que estoy en el onboarding
     Cuando presiono "Saltar"
-    Entonces llego directo al inicio
+    Entonces llego al paso para elegir mi zona y puedo empezar de inmediato
 
   # US40
   Escenario: Inicio con accesos claros
     Cuando llego al inicio
-    Entonces veo accesos a Reportar, Mapa de calor, Alertas, Comunidad y Ajustes
+    Entonces veo "Reportar incidente", el mapa de calor, las alertas recientes, la barra con Inicio, Mapa, Alertas y Comunidad y el botón de Ajustes
 
   # US41
   Escenario: Onboarding solo la primera vez
-    Dado que ya completé o salté el onboarding
+    Dado que ya completé el onboarding
     Cuando recargo la página
     Entonces la app simulada abre directo en el inicio
 
   # US48
   Escenario: Configurar la zona de interés una vez
-    Dado que elijo mi distrito en el onboarding
+    Dado que elijo mi distrito en "Elige tu zona de interés" y presiono "Guardar zona y empezar"
     Cuando abro el mapa o las alertas
     Entonces ambos usan ese distrito
 
   # US49
   Escenario: Cambiar la zona de interés
     Dado que estoy en Ajustes
-    Cuando elijo otro distrito
+    Cuando presiono "Cambiar" y elijo otro distrito
     Entonces el inicio, el mapa y las alertas usan el nuevo distrito
 
   # US50
   Escenario: Desactivar las notificaciones push
     Dado que estoy en Ajustes
     Cuando desactivo "Notificaciones push"
-    Entonces las nuevas alertas no muestran avisos emergentes
+    Entonces las nuevas alertas no muestran notificaciones emergentes
 
   # US51
   Escenario: Borrar los datos locales
     Dado que estoy en Ajustes
-    Cuando presiono "Borrar todos mis datos de la app"
-    Entonces se borran la zona y las preferencias y vuelvo al onboarding
+    Cuando presiono "Borrar datos locales" y confirmo con "Sí, borrar datos"
+    Entonces se borran la zona y las preferencias y vuelvo a la introducción
 
   # US52
   Escenario: Preferencias guardadas solo en el dispositivo

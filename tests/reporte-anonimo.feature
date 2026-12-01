@@ -10,59 +10,60 @@ Característica: Reporte anónimo de amenaza (Epic E01)
   # US01
   Escenario: Acceso directo al reporte sin cuenta
     Cuando llego a la pantalla de inicio
-    Entonces veo el botón "Reportar una amenaza" sin que se me pida crear una cuenta
+    Entonces veo el botón "Reportar incidente" sin que se me pida crear una cuenta
 
   # US02
   Escenario: Seleccionar el tipo de incidente
-    Dado que estoy en el paso "Qué pasó" del reporte
-    Cuando elijo "Llamada amenazante"
-    Entonces la opción queda marcada y puedo continuar
+    Dado que estoy en el paso 1 de 4 del reporte
+    Cuando elijo "Llamada de cobro de cupo"
+    Entonces la opción queda marcada con un check y puedo continuar
 
   # US02
   Escenario: Continuar sin elegir un tipo de incidente
-    Dado que estoy en el paso "Qué pasó" del reporte
-    Cuando presiono "Continuar" sin elegir ninguna opción
+    Dado que estoy en el paso 1 de 4 del reporte
+    Cuando presiono "Siguiente" sin elegir ninguna opción
     Entonces veo el mensaje "Elige el tipo de incidente para continuar" y no avanzo
 
   # US03
   Escenario: Elegir distrito en vez de ubicación exacta
-    Dado que estoy en el paso "Zona" del reporte
-    Cuando abro la lista desplegable
-    Entonces solo puedo elegir un distrito y veo que nunca se guarda la dirección del negocio
+    Dado que estoy en el paso 2 de 4 del reporte
+    Cuando busco y elijo un distrito de la lista
+    Entonces solo puedo elegir un distrito y veo que nunca se registra la ubicación exacta del negocio
 
   # US04
   Escenario: Descripción breve opcional
-    Dado que estoy en el paso "Detalle" del reporte
-    Cuando dejo la descripción vacía y presiono "Revisar reporte"
-    Entonces avanzo al resumen sin ningún error
+    Dado que estoy en el paso 3 de 4 del reporte
+    Cuando dejo la descripción vacía y presiono "Siguiente"
+    Entonces llego a "Revisa tu reporte" sin ningún error y la descripción figura como "Sin descripción"
 
   # US05
   Escenario: Aviso de anonimato al iniciar el reporte
-    Cuando inicio un reporte
-    Entonces el primer paso me muestra un aviso de que el reporte es 100% anónimo
+    Cuando presiono "Reportar incidente"
+    Entonces veo la pantalla "Tu reporte es 100% anónimo" antes del primer paso
 
   # US06
   Escenario: Enviar el reporte en menos de 30 segundos
     Dado que inicio un reporte
-    Cuando completo los pasos y presiono "Enviar reporte anónimo"
-    Entonces el cronómetro del reporte marca menos de 30 segundos
+    Cuando completo los 4 pasos y presiono "Enviar reporte anónimo"
+    Entonces el panel "Lo que pasa por dentro" muestra que el envío tomó menos de 30 segundos
 
   # US07
   Escenario: Confirmación de envío
     Cuando envío un reporte con conexión
-    Entonces veo la pantalla "Reporte enviado" con opciones para ver mi zona o volver al inicio
+    Entonces veo la pantalla "¡Reporte enviado!" con los reportes que me quedan hoy y el botón "Volver al inicio"
 
   # US08
   Escenario: Reporte en cola sin conexión
-    Dado que activé "Simular que no tengo conexión" en Ajustes
+    Dado que activé "Sin conexión a internet" en los controles de la demo
     Cuando envío un reporte
-    Entonces el reporte queda en cola y en el inicio veo "reportes pendientes de envío"
+    Entonces veo "Reporte guardado en cola" con la etiqueta "Pendiente de envío"
+    Y en el inicio veo el aviso de reportes pendientes de envío
     Y cuando desactivo la simulación el reporte se envía solo
 
   # US09
   Escenario: Adjuntar foto opcional
-    Dado que estoy en el paso "Detalle" del reporte
-    Cuando adjunto una foto desde mi galería
+    Dado que estoy en el paso 3 de 4 del reporte
+    Cuando toco "Toca para tomar o elegir una foto" y elijo una imagen
     Entonces veo una vista previa de la foto en el reporte
 
   # US10
@@ -80,4 +81,4 @@ Característica: Reporte anónimo de amenaza (Epic E01)
   Escenario: Límite de envíos por dispositivo
     Dado que ya envié 3 reportes en las últimas 24 horas desde este dispositivo
     Cuando intento enviar un cuarto reporte
-    Entonces el envío no se realiza y veo el mensaje del límite de 3 reportes en 24 horas
+    Entonces el envío no se realiza y veo la pantalla "Llegaste al límite de hoy" con "3 de 3" y la hora en que podré reportar de nuevo
