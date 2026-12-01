@@ -29,8 +29,8 @@ Característica: Onboarding, primer uso y preferencias (Epics E06 y E08)
   # US41
   Escenario: Onboarding solo la primera vez
     Dado que ya completé el onboarding
-    Cuando recargo la página
-    Entonces la app simulada abre directo en el inicio
+    Cuando navego por las pestañas y vuelvo al inicio
+    Entonces la introducción no vuelve a aparecer durante la visita
 
   # US48
   Escenario: Configurar la zona de interés una vez
@@ -59,5 +59,6 @@ Característica: Onboarding, primer uso y preferencias (Epics E06 y E08)
   # US52
   Escenario: Preferencias guardadas solo en el dispositivo
     Dado que configuré mi zona y mis notificaciones
-    Cuando recargo la página
-    Entonces mis preferencias siguen ahí y no se enviaron a ningún servidor
+    Cuando reviso la tarjeta "Guardado solo en tu dispositivo" en Ajustes
+    Entonces confirmo que nada se envía a un servidor
+    Y al recargar la página la demo empieza de cero, sin guardar ningún dato

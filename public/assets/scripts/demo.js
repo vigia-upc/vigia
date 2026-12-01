@@ -1,8 +1,7 @@
 /* Demo interactiva de Vigía (feature/demo-figma).
    Reproduce las pantallas del prototipo de Figma (01 a 30) dentro de un teléfono simulado.
-   Todo ocurre en el navegador: no hay servidor. Los reportes se pierden al recargar;
-   solo las preferencias (zona, onboarding, notificaciones, alertas) se guardan en
-   localStorage, como haría la app en el celular. */
+   Todo ocurre en el navegador: no hay servidor ni almacenamiento. Nada se guarda
+   (ni la zona ni las preferencias): al recargar la página la demo empieza de cero. */
 (function () {
   'use strict';
 
@@ -50,7 +49,6 @@
   var MAX_TRIES = 3;              // US53: intentos antes del bloqueo
   var LOCK_MIN = 30;              // US53: minutos de bloqueo
   var ASSOC = 'Asociación de Comerciantes de Canto Grande';
-  var STORE = 'vigia-demo-v2';
 
   var ALL = [];
   Object.keys(REGIONS).forEach(function (r) { ALL = ALL.concat(REGIONS[r]); });
@@ -147,10 +145,8 @@
   }
 
   /* ================= Estado ================= */
-  function load() {
-    try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; }
-  }
-  var saved = load();
+  /* Preferencias solo en memoria durante la visita: se pierden al recargar */
+  var saved = {};
   var state;
   function freshState() {
     var zone = saved.zone || 'San Juan de Lurigancho';
@@ -197,12 +193,8 @@
   state = freshState();
 
   function persist() {
-    try {
-      localStorage.setItem(STORE, JSON.stringify({
-        onboarded: saved.onboarded, zone: state.zone, push: state.push, scope: state.scope,
-        alertOn: state.alertOn, silence: state.silence, weekly: state.weekly
-      }));
-    } catch (e) { /* modo privado */ }
+    saved.zone = state.zone; saved.push = state.push; saved.scope = state.scope;
+    saved.alertOn = state.alertOn; saved.silence = state.silence; saved.weekly = state.weekly;
   }
 
   /* ================= Utilidades de render ================= */
@@ -870,10 +862,32 @@
   var LOG = [];
   function log(msg) {
     LOG.unshift({ t: Date.now(), m: msg });
-    LOG = LOG.slice(0, 6);
+    LOG = LOG.slice(0, 50);
+    renderLog();
+  }
+  /* El registro muestra solo los 2 últimos eventos para no estirar la tarjeta;
+     el historial completo se abre encima, sin mover nada */
+  function logItem(l, short) {
+    return '<li' + (short ? ' title="' + esc(l.m) + '"' : '') + '><time>' + clock(l.t) + '</time><span>' + esc(l.m) + '</span></li>';
+  }
+  function renderLog() {
     var ul = document.getElementById('vg-log');
-    if (!ul) { return; }
-    ul.innerHTML = LOG.map(function (l) { return '<li><time>' + clock(l.t) + '</time>' + esc(l.m) + '</li>'; }).join('');
+    var all = document.getElementById('vg-log-list');
+    var more = document.getElementById('vg-log-more');
+    if (ul) { ul.innerHTML = LOG.slice(0, 2).map(function (l) { return logItem(l, true); }).join(''); }
+    if (all) { all.innerHTML = LOG.map(function (l) { return logItem(l, false); }).join(''); }
+    if (more) {
+      more.hidden = LOG.length <= 2;
+      more.querySelector('span').textContent = 'Ver todo (' + LOG.length + ')';
+    }
+  }
+  function toggleLog(open) {
+    var pop = document.getElementById('vg-log-all');
+    var more = document.getElementById('vg-log-more');
+    if (!pop || !more) { return; }
+    pop.hidden = !open;
+    more.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { pop.querySelector('button').focus(); } else { more.focus({ preventScroll: true }); }
   }
 
   /* ================= Lógica ================= */
@@ -1144,7 +1158,6 @@
     askDelete: function () { state.sheet = true; render(true); },
     closeSheet: function () { state.sheet = false; render(true); },
     doDelete: function () {
-      try { localStorage.removeItem(STORE); } catch (e) { /* modo privado */ }
       saved = {};
       state = freshState();
       log('Se borraron la zona, las preferencias y el historial de este celular (US51).');
@@ -1255,7 +1268,6 @@
   var reset = document.getElementById('vg-reset');
   if (reset) {
     reset.addEventListener('click', function () {
-      try { localStorage.removeItem(STORE); } catch (e) { /* modo privado */ }
       saved = {};
       buildData();
       state = freshState();
@@ -1264,6 +1276,19 @@
       log('Demo reiniciada desde cero.');
       render(false);
       showPhone();
+    });
+  }
+
+  var logMore = document.getElementById('vg-log-more');
+  if (logMore) {
+    logMore.addEventListener('click', function () { toggleLog(document.getElementById('vg-log-all').hidden); });
+    document.getElementById('vg-log-close').addEventListener('click', function () { toggleLog(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !document.getElementById('vg-log-all').hidden) { toggleLog(false); }
+    });
+    document.addEventListener('click', function (e) {
+      var pop = document.getElementById('vg-log-all');
+      if (!pop.hidden && !pop.contains(e.target) && !logMore.contains(e.target)) { toggleLog(false); }
     });
   }
 
