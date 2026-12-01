@@ -807,6 +807,7 @@
     var v = S[state.screen]();
     var offline = state.offline && state.screen !== 'splash'
       ? '<p class="vg-offline">Sin conexión · Los reportes se guardan en cola</p>' : '';
+    if (app.getAttribute('data-screen') !== state.screen) { hideToast(); }
     app.setAttribute('data-screen', state.screen);
     app.innerHTML = '<section class="vg-screen ' + (v.cls || '') + '">' + offline +
       '<div class="vg-body">' + v.body + '</div>' +
@@ -841,24 +842,51 @@
   function back() { state.screen = state.history.pop() || 'home'; render(true); }
   function tab(t) { state.history = []; state.screen = t; render(true); }
 
+  /* Avisos breves: duran poco, tienen X para cerrarlos y se van solos
+     apenas el usuario toca otra cosa o cambia de pantalla */
   var toastTimer = null;
+  function hideToast() {
+    var t = document.getElementById('vg-toast');
+    clearTimeout(toastTimer);
+    if (t) { t.hidden = true; }
+  }
   function toast(msg) {
     var t = document.getElementById('vg-toast');
     if (!t) { return; }
-    t.textContent = msg;
+    t.innerHTML = '<span>' + esc(msg) + '</span>' +
+      '<button type="button" class="vg-toast-x" aria-label="Cerrar aviso">&times;</button>';
     t.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.hidden = true; }, 3600);
+    toastTimer = setTimeout(hideToast, 2500);
   }
   var pushTimer = null;
+  function hidePush() {
+    var p = document.getElementById('vg-push');
+    clearTimeout(pushTimer);
+    if (p) { p.hidden = true; }
+  }
   function pushBanner(title, text) {
     var p = document.getElementById('vg-push');
     if (!p) { return; }
-    p.innerHTML = '<span class="vg-push-app">' + LOGO + ' VIGÍA · ALERTA EN TU ZONA</span><strong>' + esc(title) + '</strong><span>' + esc(text) + '</span>';
+    p.innerHTML = '<span class="vg-push-app">' + LOGO + ' VIGÍA · ALERTA EN TU ZONA</span><strong>' + esc(title) + '</strong><span>' + esc(text) + '</span>' +
+      '<button type="button" class="vg-toast-x" aria-label="Cerrar notificación">&times;</button>';
     p.hidden = false;
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(function () { p.hidden = true; }, 4500);
+    pushTimer = setTimeout(hidePush, 3500);
   }
+  /* Cualquier toque fuera del aviso lo cierra antes de que la acción siga;
+     si esa acción muestra un aviso nuevo, aparece después */
+  document.addEventListener('pointerdown', function (e) {
+    var t = document.getElementById('vg-toast');
+    var p = document.getElementById('vg-push');
+    if (t && !t.hidden && !t.contains(e.target)) { hideToast(); }
+    if (p && !p.hidden && !p.contains(e.target)) { hidePush(); }
+  }, true);
+  document.addEventListener('click', function (e) {
+    var x = e.target.closest && e.target.closest('.vg-toast-x');
+    if (!x) { return; }
+    if (x.parentNode.id === 'vg-push') { hidePush(); } else { hideToast(); }
+  });
   var LOG = [];
   function log(msg) {
     LOG.unshift({ t: Date.now(), m: msg });
