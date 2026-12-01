@@ -45,7 +45,7 @@ Los canales formales exigen identificarse y no dan seguimiento visible, lo que g
 
 ## Demo interactiva (sección "Pruébalo aquí")
 
-La landing incluye un teléfono simulado que reproduce las pantallas 01 a 30 del prototipo en Figma (app para comerciantes y panel para dirigentes), hecho con HTML, CSS y JavaScript puro. Al lado tiene controles para saltar a cada sección y simular situaciones (sin conexión, reporte de un vecino). Todo ocurre en el navegador: no se envía nada a un servidor. Implementa 50 historias de usuario core:
+La landing incluye un teléfono simulado que reproduce las pantallas 01 a 30 del prototipo en Figma (app para comerciantes y panel para dirigentes), hecho con HTML, CSS y JavaScript puro. Al lado tiene controles para saltar a cada sección y simular situaciones (sin conexión, reporte de un vecino). Todo ocurre en el navegador: no se envía ni se guarda nada, y al recargar la página la demo empieza de cero. Implementa 50 historias de usuario core:
 
 - Reporte anónimo (E01): US01 a US10, US54 y US56
 - Mapa de calor (E02): US11 a US18 y US55

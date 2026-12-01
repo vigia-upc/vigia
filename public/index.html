@@ -459,7 +459,7 @@
         <header class="seg-header" data-reveal="seg">
           <p class="seg-eyebrow"><span class="live-dot" aria-hidden="true"></span>Pruébalo aquí</p>
           <h2 id="demo-title" class="seg-title">Así funciona Vigía por dentro</h2>
-          <p class="seg-lead">Una simulación de la app y del panel para dirigentes. Todo ocurre en tu navegador: no se envía nada a ningún servidor y los reportes se borran al recargar la página.</p>
+          <p class="seg-lead">Una simulación de la app y del panel para dirigentes. Todo ocurre en tu navegador: no se envía ni se guarda nada, y al recargar la página la demo empieza de cero.</p>
         </header>
 
         <div class="demo-layout">
@@ -507,9 +507,19 @@
               </div>
             </div>
 
-            <div class="demo-side-group">
-              <p class="demo-side-label">Lo que pasa por dentro</p>
+            <div class="demo-side-group demo-log-group">
+              <div class="demo-log-head">
+                <p class="demo-side-label">Lo que pasa por dentro</p>
+                <button type="button" class="demo-log-more" id="vg-log-more" aria-expanded="false" aria-controls="vg-log-all" hidden><span>Ver todo</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+              </div>
               <ul class="demo-log" id="vg-log" aria-live="polite"></ul>
+              <div class="demo-log-pop" id="vg-log-all" role="dialog" aria-label="Historial de la demo" hidden>
+                <div class="demo-log-pop-head">
+                  <strong>Historial de la demo</strong>
+                  <button type="button" class="demo-log-close" id="vg-log-close" aria-label="Cerrar historial"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                </div>
+                <ul class="demo-log" id="vg-log-list"></ul>
+              </div>
             </div>
           </aside>
         </div>

@@ -4111,6 +4111,57 @@ button.vg-row-card:hover, button.vg-set-row:hover { background: var(--vg-sel); }
 }
 .demo-log li { display: flex; gap: .6rem; padding: .45rem .6rem; border-radius: 10px; background: var(--bg-fade); line-height: 1.4; }
 .demo-log time { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+#vg-log li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.demo-log-group { position: relative; margin-top: auto; }
+.demo-log-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.demo-log-more {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .2rem .65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--heading);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.demo-log-more i { font-size: .7rem; }
+.demo-log-more[aria-expanded="true"] i { transform: rotate(180deg); }
+.demo-log-more:hover { background: var(--hover-tint); }
+.demo-log-more[hidden] { display: none; }
+.demo-log-pop {
+  position: absolute;
+  left: -.6rem;
+  right: -.6rem;
+  bottom: -.6rem;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  max-height: 420px;
+  padding: .9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 18px 40px rgba(var(--shadow-rgb), .22);
+}
+.demo-log-pop[hidden] { display: none; }
+.demo-log-pop-head { display: flex; align-items: center; justify-content: space-between; color: var(--heading); }
+.demo-log-pop .demo-log { overflow-y: auto; padding-right: .2rem; }
+.demo-log-close {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hover-tint);
+  color: var(--heading);
+  cursor: pointer;
+}
 .demo button:focus-visible, .demo-toggle:focus-within { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
 .demo-stories {
@@ -4136,7 +4187,7 @@ button.vg-row-card:hover, button.vg-set-row:hover { background: var(--vg-sel); }
 
 @media (min-width: 1024px) {
   .demo-layout { grid-template-columns: 380px minmax(0, 440px); justify-content: center; gap: 3rem; }
-  .demo-side { position: sticky; top: 5.5rem; }
+  .demo-side { height: 760px; gap: 1rem; }
 }
 /* === Fin demo interactiva === */
 
