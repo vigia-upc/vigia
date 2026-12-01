@@ -2592,12 +2592,11 @@ html {
   --footer-bg: #08121f;
 }
 
-/* Logo del navbar: píldora crema para que el logo azul siga siendo legible */
-[data-theme="dark"] .navbar-brand {
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--cream);
-}
+/* Modo oscuro: logo con colores invertidos (texto y pin blancos, ojo azul,
+   iris amarillo), sin fondo claro detrás, en el navbar y en el footer */
+[data-theme="dark"] .navbar-logo,
+[data-theme="dark"] .footer-logo { content: url("../images/logo-vigia-dark.png"); }
+[data-theme="dark"] .footer-logo-link { background: transparent; }
 
 /* Cómo funciona: fondo del ícono más tenue sobre azul noche */
 [data-theme="dark"] .como-icon { background: rgba(242, 199, 68, .14); }
