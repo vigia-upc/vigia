@@ -2592,10 +2592,15 @@ html {
   --footer-bg: #08121f;
 }
 
-/* Modo oscuro: logo con colores invertidos (texto y pin blancos, ojo azul,
-   iris amarillo), sin fondo claro detrás, en el navbar y en el footer */
+/* Modo oscuro: el logo conserva sus colores (azul marino y amarillo) y gana
+   un borde blanco alrededor del pin y de cada letra para leerse sobre fondo
+   oscuro, en el navbar y en el footer */
 [data-theme="dark"] .navbar-logo,
-[data-theme="dark"] .footer-logo { content: url("../images/logo-vigia-dark.png"); }
+[data-theme="dark"] .footer-logo {
+  filter:
+    drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff)
+    drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff);
+}
 [data-theme="dark"] .footer-logo-link { background: transparent; }
 
 /* Cómo funciona: fondo del ícono más tenue sobre azul noche */
