@@ -43,6 +43,20 @@ Los canales formales exigen identificarse y no dan seguimiento visible, lo que g
 - **Dashboard** de datos agregados para asociaciones y gremios
 - Interfaz simple, pensada para smartphones de gama media y usuarios con poca familiaridad con apps complejas
 
+## Demo interactiva (sección "Pruébalo aquí")
+
+La landing incluye una simulación de la app y del panel para dirigentes, hecha con HTML, CSS y JavaScript puro. Todo ocurre en el navegador: no se envía nada a un servidor. Implementa 50 historias de usuario core:
+
+- Reporte anónimo (E01): US01 a US10, US54 y US56
+- Mapa de calor (E02): US11 a US18 y US55
+- Alertas (E03): US19 a US24
+- Comunidad (E04): US25 a US28
+- Panel para asociaciones (E05): US29 a US36 y US53 (código de prueba: `ASOC-OLIVOS-2026`)
+- Onboarding (E06): US37 a US41
+- Configuración (E08): US48 a US52
+
+Las pruebas de aceptación de cada épica están en `tests/*.feature` (Gherkin en español).
+
 ## Competidores
 
 No existe aún una app con el mismo rol (canal 100% anónimo para pequeños comerciantes). Se identifican competidores indirectos:
@@ -79,7 +93,11 @@ public/
 └── assets/
     ├── styles/styles.css
     ├── scripts/main.js
+    ├── scripts/animations.js
+    ├── scripts/demo.js
     └── images/
+tests/
+└── *.feature
 ```
 
 ## Flujo de trabajo (GitFlow)

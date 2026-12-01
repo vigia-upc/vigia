@@ -66,6 +66,7 @@
           <li><a class="navbar-link" href="#problema">Problema</a></li>
           <li><a class="navbar-link" href="#como-funciona">Cómo funciona</a></li>
           <li><a class="navbar-link" href="#caracteristicas">Características</a></li>
+          <li><a class="navbar-link" href="#demo">Pruébalo</a></li>
           <li><a class="navbar-link" href="#segmentos">Para quién es</a></li>
           <li><a class="navbar-link" href="#ayuda">Ayuda</a></li>
         </ul>
@@ -439,6 +440,263 @@
         </svg>
       </div>
     </section>
+    <!-- === feature/interactive-demo: Demo interactiva de la app (simulación en memoria) === -->
+    <div class="divider" data-reveal="divider" aria-hidden="true">
+      <span class="divider-line"></span>
+      <span class="divider-pin">
+        <svg viewBox="0 0 120 150" width="14" height="18" focusable="false">
+          <path class="hp-navy" d="M60 4C31.3 4 8 27.3 8 56c0 37 52 90 52 90s52-53 52-90C112 27.3 88.7 4 60 4Z"/>
+          <circle class="hp-cream" cx="60" cy="56" r="39"/>
+          <path class="hp-navy" d="M17 56Q60 14 103 56Q60 98 17 56Z"/>
+          <path class="hp-cream" d="M29 56Q60 27 91 56Q60 85 29 56Z"/>
+          <circle class="hp-navy" cx="60" cy="56" r="18"/>
+          <circle class="hp-yellow" cx="60" cy="56" r="12"/>
+        </svg>
+      </span>
+    </div>
+    <section id="demo" class="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <header class="seg-header" data-reveal="seg">
+          <p class="seg-eyebrow"><span class="live-dot" aria-hidden="true"></span>Pruébalo aquí</p>
+          <h2 id="demo-title" class="seg-title">Así funciona Vigía por dentro</h2>
+          <p class="seg-lead">Una simulación de la app y del panel para dirigentes. Todo ocurre en tu navegador: no se envía nada a ningún servidor y los reportes se borran al recargar la página.</p>
+        </header>
+
+        <div class="demo-layout">
+          <!-- ===== Teléfono simulado (app para comerciantes, vecinos y emprendedores) ===== -->
+          <div class="demo-phone" aria-label="Simulación de la app Vigía">
+            <div class="phone-frame">
+              <div class="phone-status" aria-hidden="true">
+                <span>9:41</span>
+                <span class="phone-status-icons"><i class="fa-solid fa-signal"></i> <i class="fa-solid fa-wifi" id="demo-wifi-icon"></i> <i class="fa-solid fa-battery-three-quarters"></i></span>
+              </div>
+
+              <div class="phone-topbar">
+                <button type="button" class="phone-back" id="demo-back" aria-label="Volver" hidden><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                <p class="phone-title" id="demo-screen-title">Inicio</p>
+                <button type="button" class="phone-settings" id="demo-open-settings" aria-label="Ajustes"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
+              </div>
+
+              <div class="phone-screen" id="demo-screen">
+                <!-- Onboarding (US37, US38, US39, US41, US48) -->
+                <div class="app-view onboarding" data-view="onboarding" hidden>
+                  <div class="onb-step" data-onb="1">
+                    <span class="onb-icon" aria-hidden="true"><i class="fa-solid fa-eye"></i></span>
+                    <h3>Bienvenido a Vigía</h3>
+                    <p>Reporta amenazas de extorsión en segundos y mira el riesgo de tu zona antes de que te afecte.</p>
+                  </div>
+                  <div class="onb-step" data-onb="2" hidden>
+                    <span class="onb-icon" aria-hidden="true"><i class="fa-solid fa-user-shield"></i></span>
+                    <h3>No te pedimos datos personales</h3>
+                    <p>Sin nombre, DNI, teléfono ni correo. No creas cuenta y nadie sabrá quién reportó.</p>
+                  </div>
+                  <div class="onb-step" data-onb="3" hidden>
+                    <span class="onb-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                    <h3>Elige tu zona de interés</h3>
+                    <p>Usamos solo el distrito, nunca tu ubicación exacta.</p>
+                    <label class="app-label" for="demo-onb-zone">Distrito</label>
+                    <select class="app-select" id="demo-onb-zone"></select>
+                  </div>
+                  <div class="onb-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="onb-actions">
+                    <button type="button" class="app-btn app-btn-ghost" id="demo-onb-skip">Saltar</button>
+                    <button type="button" class="app-btn" id="demo-onb-next">Siguiente</button>
+                  </div>
+                </div>
+
+                <!-- Home (US01, US40) -->
+                <div class="app-view" data-view="home">
+                  <p class="app-hello">Tu zona: <strong id="demo-home-zone">-</strong></p>
+                  <button type="button" class="app-report-cta" data-go="report">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    <span><strong>Reportar una amenaza</strong><small>Anónimo, sin cuenta y en menos de 30 s</small></span>
+                  </button>
+                  <div class="app-home-grid">
+                    <button type="button" class="app-tile" data-go="map"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>Mapa de calor</button>
+                    <button type="button" class="app-tile" data-go="alerts"><i class="fa-solid fa-bell" aria-hidden="true"></i>Alertas <span class="app-badge" id="demo-alert-badge" hidden>0</span></button>
+                    <button type="button" class="app-tile" data-go="community"><i class="fa-solid fa-users" aria-hidden="true"></i>Comunidad</button>
+                    <button type="button" class="app-tile" data-go="settings"><i class="fa-solid fa-sliders" aria-hidden="true"></i>Ajustes</button>
+                  </div>
+                  <p class="app-pending" id="demo-pending" hidden><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> <span></span></p>
+                  <p class="app-zone-summary" id="demo-home-summary"></p>
+                </div>
+
+                <!-- Reporte anónimo (US02 a US10, US54, US56) -->
+                <div class="app-view" data-view="report" hidden>
+                  <ol class="wizard-steps" aria-label="Pasos del reporte">
+                    <li data-step-dot="1">Aviso</li><li data-step-dot="2">Qué pasó</li><li data-step-dot="3">Zona</li><li data-step-dot="4">Detalle</li><li data-step-dot="5">Enviar</li>
+                  </ol>
+                  <p class="report-timer" aria-live="off"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> <span id="demo-timer">0</span> s</p>
+
+                  <div class="wizard-step" data-step="1">
+                    <div class="anon-notice">
+                      <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+                      <p><strong>Tu reporte es 100% anónimo.</strong> No te pediremos nombre, DNI, teléfono ni ubicación exacta.</p>
+                    </div>
+                    <button type="button" class="app-btn app-btn-block" data-next>Entendido, continuar</button>
+                  </div>
+
+                  <fieldset class="wizard-step" data-step="2" hidden>
+                    <legend>¿Qué pasó?</legend>
+                    <div class="choice-list" id="demo-types"></div>
+                    <p class="app-error" id="demo-type-error" hidden>Elige el tipo de incidente para continuar.</p>
+                    <button type="button" class="app-btn app-btn-block" data-next>Continuar</button>
+                  </fieldset>
+
+                  <div class="wizard-step" data-step="3" hidden>
+                    <label class="app-label" for="demo-report-zone">¿En qué distrito ocurrió?</label>
+                    <select class="app-select" id="demo-report-zone"></select>
+                    <p class="app-hint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Solo guardamos el distrito, nunca la dirección de tu negocio.</p>
+                    <button type="button" class="app-btn app-btn-block" data-next>Continuar</button>
+                  </div>
+
+                  <div class="wizard-step" data-step="4" hidden>
+                    <label class="app-label" for="demo-desc">Descripción breve <span class="app-optional">(opcional)</span></label>
+                    <textarea class="app-textarea" id="demo-desc" rows="3" maxlength="200" placeholder="Ej.: llamaron pidiendo un pago semanal"></textarea>
+                    <p class="app-hint">No escribas nombres ni direcciones.</p>
+                    <label class="app-label" for="demo-photo">Foto <span class="app-optional">(opcional)</span></label>
+                    <input class="app-file" type="file" id="demo-photo" accept="image/*">
+                    <div class="photo-preview" id="demo-photo-preview" hidden>
+                      <canvas id="demo-photo-canvas" width="96" height="96" aria-hidden="true"></canvas>
+                      <p><i class="fa-solid fa-broom" aria-hidden="true"></i> Metadatos eliminados en tu celular: ubicación GPS, fecha y modelo del teléfono.</p>
+                    </div>
+                    <button type="button" class="app-btn app-btn-block" data-next>Revisar reporte</button>
+                  </div>
+
+                  <div class="wizard-step" data-step="5" hidden>
+                    <h3 class="app-subtitle">Confirma tu reporte</h3>
+                    <dl class="report-summary" id="demo-summary"></dl>
+                    <p class="app-error" id="demo-limit-error" hidden></p>
+                    <button type="button" class="app-btn app-btn-block" id="demo-send">Enviar reporte anónimo</button>
+                  </div>
+
+                  <div class="wizard-step report-done" data-step="6" hidden>
+                    <span class="done-icon" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
+                    <h3 class="app-subtitle" id="demo-done-title">Reporte enviado</h3>
+                    <p id="demo-done-text"></p>
+                    <button type="button" class="app-btn app-btn-block" data-go="map">Ver mi zona en el mapa</button>
+                    <button type="button" class="app-btn app-btn-ghost app-btn-block" data-go="home">Volver al inicio</button>
+                  </div>
+                </div>
+
+                <!-- Mapa de calor (US11 a US18, US55) -->
+                <div class="app-view" data-view="map" hidden>
+                  <label class="app-label" for="demo-map-filter">Filtrar por distrito</label>
+                  <select class="app-select" id="demo-map-filter"><option value="">Toda Lima</option></select>
+                  <div class="heatmap" id="demo-heatmap" role="list" aria-label="Mapa de calor por distrito"></div>
+                  <ul class="heat-legend" aria-label="Leyenda">
+                    <li><span class="lvl lvl-low"></span>Bajo</li><li><span class="lvl lvl-mid"></span>Medio</li><li><span class="lvl lvl-high"></span>Alto</li><li><span class="lvl lvl-none"></span>Sin datos suficientes</li>
+                  </ul>
+                  <div class="zone-detail" id="demo-zone-detail" aria-live="polite">
+                    <p class="app-hint">Toca un distrito para ver el resumen de incidentes de los últimos 30 días.</p>
+                  </div>
+                </div>
+
+                <!-- Alertas (US19 a US24) -->
+                <div class="app-view" data-view="alerts" hidden>
+                  <fieldset class="app-fieldset">
+                    <legend class="app-label">Recibir alertas de</legend>
+                    <label class="app-radio"><input type="radio" name="demo-scope" value="mine" checked> Solo mi distrito</label>
+                    <label class="app-radio"><input type="radio" name="demo-scope" value="near"> Mi distrito y los vecinos</label>
+                    <label class="app-radio"><input type="radio" name="demo-scope" value="all"> Toda Lima</label>
+                  </fieldset>
+                  <div class="app-row">
+                    <label class="app-switch"><input type="checkbox" id="demo-silence"> Silenciar 1 hora</label>
+                  </div>
+                  <div class="app-row">
+                    <label class="app-label" for="demo-watch-zone">Zona que estoy evaluando</label>
+                    <div class="app-inline">
+                      <select class="app-select" id="demo-watch-zone"><option value="">Ninguna</option></select>
+                    </div>
+                  </div>
+                  <button type="button" class="app-btn app-btn-ghost app-btn-block" id="demo-simulate-neighbor"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Simular el reporte de un vecino</button>
+                  <h3 class="app-subtitle">Historial de alertas</h3>
+                  <ul class="alert-list" id="demo-alert-list" aria-live="polite"></ul>
+                </div>
+
+                <!-- Comunidad (US25 a US28) -->
+                <div class="app-view" data-view="community" hidden>
+                  <label class="app-label" for="demo-feed-filter">Ver actividad de</label>
+                  <select class="app-select" id="demo-feed-filter"><option value="">Toda Lima</option></select>
+                  <p class="app-hint"><i class="fa-solid fa-clock" aria-hidden="true"></i> Los reportes se publican con al menos 24 horas de retraso y solo con la semana, para que nadie identifique al negocio afectado.</p>
+                  <ul class="feed-list" id="demo-feed"></ul>
+                </div>
+
+                <!-- Ajustes (US48 a US52, US08) -->
+                <div class="app-view" data-view="settings" hidden>
+                  <label class="app-label" for="demo-settings-zone">Mi zona de interés</label>
+                  <select class="app-select" id="demo-settings-zone"></select>
+                  <div class="app-row"><label class="app-switch"><input type="checkbox" id="demo-push" checked> Notificaciones push</label></div>
+                  <div class="app-row"><label class="app-switch"><input type="checkbox" id="demo-offline"> Simular que no tengo conexión</label></div>
+                  <p class="app-hint"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Tus preferencias se guardan solo en este dispositivo. No existe una cuenta ni un servidor con tu identidad.</p>
+                  <button type="button" class="app-btn app-btn-ghost app-btn-block" id="demo-clear">Borrar todos mis datos de la app</button>
+                </div>
+              </div>
+
+              <nav class="phone-nav" aria-label="Navegación de la app">
+                <button type="button" data-go="home" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Inicio</span></button>
+                <button type="button" data-go="map"><i class="fa-solid fa-map" aria-hidden="true"></i><span>Mapa</span></button>
+                <button type="button" data-go="report" class="phone-nav-report"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Reportar</span></button>
+                <button type="button" data-go="alerts"><i class="fa-solid fa-bell" aria-hidden="true"></i><span>Alertas</span></button>
+                <button type="button" data-go="community"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Comunidad</span></button>
+              </nav>
+              <div class="phone-toast" id="demo-toast" role="status" aria-live="polite" hidden></div>
+            </div>
+          </div>
+
+          <!-- ===== Panel para dirigentes de asociaciones (US29 a US36, US53) ===== -->
+          <div class="demo-dash" aria-labelledby="dash-title">
+            <h3 id="dash-title" class="dash-title"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Panel para asociaciones y gremios</h3>
+
+            <form class="dash-login" id="dash-login" novalidate>
+              <p>Ingresa con el código que te entregó tu asociación. No necesitas crear una cuenta.</p>
+              <label class="app-label" for="dash-code">Código de acceso</label>
+              <input class="app-input" id="dash-code" type="text" autocomplete="off" placeholder="Ej.: ASOC-OLIVOS-2026" aria-describedby="dash-code-hint dash-code-error">
+              <p class="app-hint" id="dash-code-hint">Para la demo usa el código <strong>ASOC-OLIVOS-2026</strong>.</p>
+              <p class="app-error" id="dash-code-error" role="alert" hidden></p>
+              <button type="submit" class="app-btn">Entrar al panel</button>
+            </form>
+
+            <div class="dash-body" id="dash-body" hidden>
+              <div class="dash-head">
+                <p><span class="dash-chip"><i class="fa-solid fa-building-shield" aria-hidden="true"></i> <span id="dash-assoc">-</span></span></p>
+                <label class="app-label" for="dash-zone">Zona</label>
+                <select class="app-select" id="dash-zone"></select>
+              </div>
+              <p class="app-hint"><i class="fa-solid fa-user-secret" aria-hidden="true"></i> Solo datos agregados: el panel nunca muestra qué comerciante hizo cada reporte.</p>
+              <div class="dash-kpis" id="dash-kpis"></div>
+              <div class="dash-grid">
+                <figure class="dash-card"><figcaption>Reportes por horario (30 días)</figcaption><div class="bars" id="dash-hours"></div></figure>
+                <figure class="dash-card"><figcaption>Reportes por tipo de incidente</figcaption><div class="bars" id="dash-types"></div></figure>
+                <figure class="dash-card dash-wide"><figcaption>Evolución semanal (8 semanas)</figcaption><div class="cols" id="dash-weeks"></div></figure>
+                <figure class="dash-card dash-wide"><figcaption>Comparación con zonas vecinas (30 días)</figcaption><table class="dash-table" id="dash-compare"><thead><tr><th scope="col">Distrito</th><th scope="col">Reportes</th><th scope="col">Nivel</th></tr></thead><tbody></tbody></table></figure>
+              </div>
+              <div class="dash-actions">
+                <button type="button" class="app-btn" id="dash-export"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Exportar reporte (CSV)</button>
+                <label class="app-switch"><input type="checkbox" id="dash-weekly"> Recibir resumen semanal</label>
+                <button type="button" class="app-btn app-btn-ghost" id="dash-logout">Salir</button>
+              </div>
+              <div class="dash-summary" id="dash-summary" aria-live="polite" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <details class="demo-stories">
+          <summary>Historias de usuario que puedes probar en esta demo</summary>
+          <ul>
+            <li><strong>Reporte anónimo (E01):</strong> US01 a US10, US54 y US56.</li>
+            <li><strong>Mapa de calor (E02):</strong> US11 a US18 y US55.</li>
+            <li><strong>Alertas (E03):</strong> US19 a US24.</li>
+            <li><strong>Comunidad (E04):</strong> US25 a US28.</li>
+            <li><strong>Panel para asociaciones (E05):</strong> US29 a US36 y US53.</li>
+            <li><strong>Onboarding (E06):</strong> US37 a US41.</li>
+            <li><strong>Configuración (E08):</strong> US48 a US52.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+    <!-- === Fin demo interactiva === -->
+
     <!-- feature/segmentos-footer: aquí va Segmentos, CTA y footer -->
 
     <!-- === Segmentos === -->
@@ -765,5 +1023,6 @@
 
   <script src="assets/scripts/main.js" defer></script>
   <script src="assets/scripts/animations.js" defer></script>
+  <script src="assets/scripts/demo.js" defer></script>
 </body>
 </html>
