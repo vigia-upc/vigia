@@ -4031,6 +4031,28 @@ button.vg-row-card:hover, button.vg-set-row:hover { background: var(--vg-sel); }
   box-shadow: 0 10px 28px rgba(19, 40, 90, .28);
 }
 .vg-push[hidden], .vg-toast[hidden] { display: none; }
+.vg-toast { display: flex; align-items: flex-start; gap: 10px; padding-right: 8px; }
+.vg-toast span { flex: 1; }
+.vg-push { padding-right: 34px; }
+.vg-toast-x {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: -2px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  line-height: 22px;
+  cursor: pointer;
+  opacity: .75;
+}
+.vg-toast-x:hover, .vg-toast-x:focus-visible { opacity: 1; background: rgba(255, 255, 255, .15); }
+.vg-push .vg-toast-x { position: absolute; top: 8px; right: 8px; color: var(--vg-muted); }
+.vg-push .vg-toast-x:hover, .vg-push .vg-toast-x:focus-visible { background: rgba(19, 40, 90, .08); }
 .vg-push-app { display: flex; align-items: center; gap: 6px; color: var(--vg-muted); font-size: 10.5px; font-weight: 600; letter-spacing: .03em; }
 .vg-push-app svg { width: 12px; height: 15px; }
 .vg-push strong { font-size: 13.5px; }
