@@ -51,7 +51,7 @@ La landing incluye un teléfono simulado que reproduce las pantallas 01 a 30 del
 - Mapa de calor (E02): US11 a US18 y US55
 - Alertas (E03): US19 a US24
 - Comunidad (E04): US25 a US28
-- Panel para asociaciones (E05): US29 a US36 y US53 (código de prueba: `SJL-4K7P`)
+- Panel para dirigentes (E05): US29 a US36 y US53 (código de prueba: `SJL-4K7P`)
 - Onboarding (E06): US37 a US41
 - Configuración y accesibilidad (E08): US48 a US52, US57 (modo oscuro) y US58 (modo para daltonismo: protanopía, deuteranopía y tritanopía)
 

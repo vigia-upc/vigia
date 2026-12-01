@@ -697,7 +697,7 @@
 
   /* --- Panel para dirigentes (E05) --- */
   function panelTop() {
-    return header('Panel de asociación', 'Solo para dirigentes') + '<div class="vg-hero-ic">' + ic('key', 26) + '</div>' +
+    return header('Panel para dirigentes', 'Solo para dirigentes') + '<div class="vg-hero-ic">' + ic('key', 26) + '</div>' +
       '<h3 class="vg-title-lg vg-center">Ingresa el código de tu asociación</h3>';
   }
   function locked() { return state.lockUntil > Date.now(); }
