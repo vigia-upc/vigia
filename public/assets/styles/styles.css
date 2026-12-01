@@ -3142,14 +3142,14 @@ section[id] { scroll-margin-top: 4.5rem; }
 
 .demo-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   align-items: start;
   justify-items: center;
 }
 
 /* ---------- Teléfono ---------- */
-.demo-device { display: flex; justify-content: center; width: 100%; }
+.demo-device { display: flex; justify-content: center; width: 100%; min-width: 0; }
 
 .vg-phone {
   --vg-navy: #16355e;
@@ -4061,6 +4061,7 @@ button.vg-row-card:hover, button.vg-set-row:hover { background: var(--vg-sel); }
 .demo-side {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 1.1rem;
   width: 100%;
   max-width: 460px;
